@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to right, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .container {
+        margin-top: 20vh;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 40px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #ff4d6d;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0.8; }
+        100% { transform: translateY(-100vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<h1 id="response" class="hidden">YAY!!! I knew you would say yes! ❤️🥰</h1>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const response = document.getElementById("response");
+
+    let yesSize = 1;
+    let noSize = 1;
+
+    // YES CLICK
+    yesBtn.addEventListener("click", function() {
+        document.querySelector(".container").style.display = "none";
+        response.classList.remove("hidden");
+    });
+
+    // NO CLICK (Yes grows, No shrinks)
+    noBtn.addEventListener("click", function() {
+        yesSize += 0.3;
+        noSize -= 0.1;
+
+        yesBtn.style.transform = `scale(${yesSize})`;
+        noBtn.style.transform = `scale(${noSize})`;
+
+        if (noSize <= 0.2) {
+            noBtn.style.display = "none";
+        }
+    });
+
+    // FLOATING HEARTS
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
